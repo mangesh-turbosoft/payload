@@ -30,17 +30,22 @@ export function serializeLexical(nodes: RichTextNode[] | undefined): React.React
   return nodes.map((node, index) => {
     if (node.type === 'text') {
       let textNode: React.ReactNode = node.text || ''
-      if (node.bold || (node.format & 1)) {
+      const format = node.format ?? 0
+      if (node.bold || format & 1) {
         textNode = <strong key={index}>{textNode}</strong>
       }
-      if (node.italic || (node.format & 2)) {
+      if (node.italic || format & 2) {
         textNode = <em key={index}>{textNode}</em>
       }
-      if (node.underline || (node.format & 8)) {
+      if (node.underline || format & 8) {
         textNode = <u key={index}>{textNode}</u>
       }
-      if (node.strikethrough || (node.format & 4)) {
-        textNode = <span key={index} className="line-through">{textNode}</span>
+      if (node.strikethrough || format & 4) {
+        textNode = (
+          <span key={index} className="line-through">
+            {textNode}
+          </span>
+        )
       }
       return <React.Fragment key={index}>{textNode}</React.Fragment>
     }
@@ -64,9 +69,10 @@ export function serializeLexical(nodes: RichTextNode[] | undefined): React.React
       }
       case 'list': {
         const ListTag = (node.tag === 'ol' ? 'ol' : 'ul') as keyof React.JSX.IntrinsicElements
-        const listClass = node.tag === 'ol' 
-          ? 'list-decimal pl-6 my-4 text-zinc-300 space-y-2' 
-          : 'list-disc pl-6 my-4 text-zinc-300 space-y-2'
+        const listClass =
+          node.tag === 'ol'
+            ? 'list-decimal pl-6 my-4 text-zinc-300 space-y-2'
+            : 'list-disc pl-6 my-4 text-zinc-300 space-y-2'
         return (
           <ListTag key={index} className={listClass}>
             {children}
@@ -81,7 +87,10 @@ export function serializeLexical(nodes: RichTextNode[] | undefined): React.React
         )
       case 'quote':
         return (
-          <blockquote key={index} className="border-l-4 border-red-500 pl-4 my-4 italic text-zinc-400">
+          <blockquote
+            key={index}
+            className="border-l-4 border-red-500 pl-4 my-4 italic text-zinc-400"
+          >
             {children}
           </blockquote>
         )
@@ -116,9 +125,7 @@ export default function RichContentBlock({ content }: RichContentBlockProps) {
 
   return (
     <section className="bg-zinc-950 px-5 py-12 text-white lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        {serializeLexical(nodes)}
-      </div>
+      <div className="mx-auto max-w-4xl">{serializeLexical(nodes)}</div>
     </section>
   )
 }
