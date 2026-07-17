@@ -76,7 +76,7 @@ export default function RenderBlocks({ blocks }: { blocks?: any[] | null }) {
                 subtitle={block.subtitle || undefined}
                 ctaText={block.ctaText || undefined}
                 ctaLink={block.ctaLink || undefined}
-                backgroundImage={getMediaUrl(block.backgroundImage) || '/images/hero/h1_hero.png'}
+                backgroundImage={getMediaUrl(block.backgroundImage) || '/images/h1_hero.png'}
               />
             )
           case 'trainingCategories':

@@ -26,7 +26,7 @@ export function Footer({
           <Link href="/" className="inline-flex justify-center">
             <img
               className="h-12 w-auto"
-              src="/images/.logo2_footer.png"
+              src="/images/logo2_footer.png"
               alt={companyName || 'Logo'}
             />
           </Link>

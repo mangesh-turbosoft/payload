@@ -11,7 +11,7 @@ export function Banner({ data }: { data?: any }) {
     >
       <div
         className="absolute inset-0 bg-cover bg-center opacity-55"
-        style={{ backgroundImage: 'url(/images//h1_hero.png)' }}
+        style={{ backgroundImage: 'url(/images/h1_hero.png)' }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/75 to-zinc-950/20" />
       <div className="relative mx-auto flex min-h-[calc(80vh-6rem)] max-w-7xl items-center px-5 py-20 lg:px-8">
