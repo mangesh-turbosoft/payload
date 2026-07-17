@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import config from '@/payload.config'
 import RenderBlocks from '@/components/RenderBlocks'
 import './styles.css'
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const payloadConfig = await config
