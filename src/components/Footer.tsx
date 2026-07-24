@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ScrollLink } from './ScrollLink'
+import Image from 'next/image'
 
 export function Footer({
   companyName,
@@ -24,7 +25,7 @@ export function Footer({
       <div className="mx-auto max-w-7xl text-center">
         <div data-aos="fade-up">
           <Link href="/" className="inline-flex justify-center">
-            <img
+            <Image
               className="h-12 w-auto"
               src="/images/logo2_footer.png"
               alt={companyName || 'Logo'}

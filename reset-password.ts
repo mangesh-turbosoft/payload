@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from './src/payload.config'
 
@@ -6,14 +7,17 @@ const run = async () => {
 
   const result = await payload.update({
     collection: 'users',
-    id: 1,
+    where: {
+      email: {
+        equals: 'mangeshcreative7@gmail.com',
+      },
+    },
     data: {
-      email: 'mangesh@turbosoft.uk',
       password: 'Payload@123',
     },
   })
 
-  console.log('Updated:', result.email)
+  console.log('Updated:', result)
   process.exit(0)
 }
 
